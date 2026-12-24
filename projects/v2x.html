@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2X Collision Prevention · Charles Taylor</title>
+  <link rel="stylesheet" href="cases.css" />
+  <noscript><style>body { opacity: 1 !important; }</style></noscript>
+  <style>
+    
+    .linkedin-embed-wrap { border-radius: var(--radius-lg); overflow: hidden; display: flex; justify-content: center; padding: 20px; background: var(--white); border: 1px solid var(--line); }
+    .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .design-grid img { width: 100%; border-radius: var(--radius); display: block; }
+    @media (max-width: 768px) { .design-grid { grid-template-columns: 1fr 1fr; } .method-cards-col { gap: 10px !important; } }
+    @media (max-width: 480px) { .design-grid { grid-template-columns: 1fr; } }
+    .section-divider {
+      display: flex; align-items: center; gap: 24px;
+      padding: 16px 0 0;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: var(--line); }
+    .section-divider-label {
+      font-family: var(--ff-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-light); white-space: nowrap;
+    }
+    .insight-card {
+      padding: 32px 36px;
+      background: var(--white);
+      border: 1px solid var(--line);
+
+      border-radius: var(--radius-lg);
+    }
+    .insight-num {
+      font-family: var(--ff-display); font-size: 11px; font-weight: 700;
+      color: var(--blue); letter-spacing: 0.14em; margin-bottom: 10px;
+    }
+    .insight-title {
+      font-family: var(--ff-display); font-size: 18px; font-weight: 700;
+      margin-bottom: 12px; color: var(--ink);
+    }
+    .insight-body { font-size: 14px; color: var(--ink-mid); line-height: 1.65; margin: 0; }
+    .obj-card {
+      padding: 20px 24px;
+      background: var(--bg);
+      border-radius: var(--radius);
+
+    }
+    .obj-label { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    .obj-body { font-size: 14px; color: var(--ink-mid); margin: 0; }
+    .method-card {
+      padding: 28px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .method-label { font-family: var(--ff-display); font-size: 28px; font-weight: 900; color: var(--blue); line-height: 1; margin-bottom: 10px; }
+    .method-desc { font-size: 13px; color: var(--ink-mid); }
+    .decision-box {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background: rgba(0,90,255,0.06);
+      border-radius: var(--radius);
+
+    }
+    .scenario-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 24px; }
+    .scenario-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
+    @media (max-width: 768px) { .scenario-grid { grid-template-columns: 1fr; } }
+  </style>
+<link rel="stylesheet" href="glass.css">
+<link rel="icon" href="../favicon.svg">
+</head>
+<body class="type1">
+  
+  
+  <nav class="top" aria-label="Portfolio"><a href="../" class="signature"><b>CT</b> Charles Taylor</a><a href="../#work">All projects</a><a href="../#contact">Let’s connect</a><div id="reading"></div></nav>
+ <main><div class="project-hero">
+    <div class="container">
+      
+      <div class="project-hero-meta">
+        <span class="meta-tag blue">UX Research</span>
+        <span class="meta-tag blue">Product Design</span>
+        <span class="meta-tag">Jan – Aug 2025</span>
+        <span class="meta-tag">Renault · Software République</span>
+        <span class="meta-tag">Bordeaux, France</span>
+      </div>
+      <h1 class="project-title">V2X Collision Prevention · <em>Bordeaux Metropole</em> Research &amp; Design</h1>
+      <p class="project-intro">
+        An end-to-end project spanning UX Research and Product Design: from a 22-participant field simulation in Bordeaux to the alert system, onboarding flow, and settings that shipped in the TBM app. The research defined what users needed; the design made it real.
+      </p>
+      <div class="stats-row reveal">
+        <div class="stat-box"><div class="stat-box-num">22</div><div class="stat-box-label">Participants Tested</div></div>
+        <div class="stat-box"><div class="stat-box-num">5+</div><div class="stat-box-label">Partner Companies</div></div>
+        <div class="stat-box"><div class="stat-box-num">2 days</div><div class="stat-box-label">Field Simulation</div></div>
+        <div class="stat-box"><div class="stat-box-num">🏆</div><div class="stat-box-label">SMCL Innovation Trophy</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partners logos -->
+  <div class="container" style="padding-top:40px;">
+    <div class="partners-strip reveal">
+      <span class="partners-label">Partners</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:1;">
+        <img src="../media/5.avif"               alt="Renault"               style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/6.avif"   alt="Software République"   style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/4.avif"                alt="Orange"                style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/0.avif"                  alt="Atos"                  style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/1.avif"                alt="Eviden"                style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/2.avif"               alt="Eye-Net"               style="height:32px;width:auto;object-fit:contain;" />
+        <img src="../media/3.avif"      alt="Le Lab TBM Mouv!"      style="height:32px;width:auto;object-fit:contain;" />
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Part 1 banner -->
+  <div style="background:var(--blue);padding:18px 0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="font-family:var(--ff-display);font-size:22px;font-weight:900;color:rgba(255,255,255,0.18);line-height:1;">1</span>
+        <div>
+          <div style="font-family:var(--ff-display);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:2px;">Part 1 of 2</div>
+          <div style="font-family:var(--ff-display);font-size:15px;font-weight:800;color:white;letter-spacing:0.04em;">UX Research</div>
+        </div>
+      </div>
+      <span style="font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:0.06em;">Discover &nbsp;·&nbsp; Define</span>
+    </div>
+  </div>
+
+  <!-- ══ 01 DISCOVER ══════════════════════════════ -->
+  <div class="project-section" style="padding-top:40px;padding-bottom:40px;">
+    <div class="container">
+      <div class="section-divider">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">01 / Discover</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Research Brief</div>
+          <h2 class="section-h2">The Real Question Wasn't Technical</h2>
+          <div class="section-body">
+            <p>
+              The project brief was to integrate a V2X collision prevention SDK into the TBM mobility app. But the actual research question was more fundamental: would everyday commuters understand, trust, and actually use a real-time safety alert, in a high-attention, real-world context like cycling through Bordeaux traffic?
+            </p>
+            <p>
+              Technical feasibility was already proven. Behavioral adoption wasn't. My role was to design and run the research to answer the harder question and turn the findings into design decisions.
+            </p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">Research Objectives</div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+            <div class="obj-card">
+              <div class="obj-label">Comprehension</div>
+              <p class="obj-body">Do users understand what each alert means and what action it requires?</p>
+            </div>
+            <div class="obj-card">
+              <div class="obj-label">Acceptability</div>
+              <p class="obj-body">Is the alert behavior acceptable: appropriate frequency, timing and intrusiveness for real commuting contexts?</p>
+            </div>
+            <div class="obj-card">
+              <div class="obj-label">Daily Adoption Intent</div>
+              <p class="obj-body">Would participants actually keep the feature active during their daily commute?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Methodology</div>
+      <h2 class="section-h2">Real-World Simulation: 22 Participants, 2 Days</h2>
+      <div class="section-body" style="max-width:760px;margin-bottom:32px;">
+        <p>
+          Rather than a lab study, I designed a field simulation putting participants in real commuting conditions on the streets of Bordeaux. The protocol combined a pre-test survey to establish baselines and recruit by persona, live scenario testing with the app running during actual journeys, and a structured post-test debrief capturing reactions, concerns and adoption intent.
+        </p>
+        <p>
+          Participants were recruited across three mobility profiles: cyclists, bus commuters, and car drivers, each with a different relationship to road safety alerts. 22 participants completed the full protocol over two days.
+        </p>
+      </div>
+      <div class="content-grid reveal" style="align-items:center;">
+        <div class="method-cards-col" style="display:flex;flex-direction:column;gap:60px;">
+          <div class="method-card">
+            <div class="method-label">Survey</div>
+            <div class="method-desc">Baseline + persona profiling before the field session</div>
+          </div>
+          <div class="method-card">
+            <div class="method-label">Field</div>
+            <div class="method-desc">Live scenario testing in real commuting conditions</div>
+          </div>
+          <div class="method-card">
+            <div class="method-label">Debrief</div>
+            <div class="method-desc">Structured post-session interview per participant</div>
+          </div>
+        </div>
+        <div>
+          <img src="../media/66.avif"
+               alt="V2X field testing in Bordeaux" loading="lazy"
+               style="width:100%;height:auto;display:block;border-radius:var(--radius-lg);" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ 02 DEFINE ════════════════════════════════ -->
+  <div class="project-section" style="padding-top:40px;padding-bottom:40px;">
+    <div class="container">
+      <div class="section-divider" style="padding-top:0;">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">02 / Define</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="section-label">Key Insights</div>
+      <h2 class="section-h2">What 22 Participants Taught Us</h2>
+      <div class="section-body" style="max-width:760px;margin-bottom:32px;">
+        <p>I synthesised qualitative and quantitative data into structured findings, categorised by feature area, frequency and severity, then built a decision-ready stakeholder presentation translating insights into prioritised design recommendations.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;" class="reveal">
+        <div class="insight-card">
+          <div class="insight-num">INSIGHT 01</div>
+          <div class="insight-title">Alert language didn't match commuter mental models</div>
+          <p class="insight-body">Participants understood the urgency gradient (low, medium, high) but couldn't immediately map it to the required action. Technical severity didn't translate to behavioral clarity, particularly for cyclists who needed directional and distance cues to respond in time.</p>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">INSIGHT 02</div>
+          <div class="insight-title">Alert fatigue was the primary adoption risk</div>
+          <p class="insight-body">The most common concern: "I'll turn it off after the first week." Participants were willing to try the feature, but only if alerts remained meaningful and infrequent. A high-frequency system, even an accurate one, would be disabled within days. Trust and adoption depended on restraint.</p>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">INSIGHT 03</div>
+          <div class="insight-title">Users needed control, but not friction</div>
+          <p class="insight-body">Participants wanted to personalise their alert sensitivity, but rejected anything requiring active calibration mid-commute or at setup. The design implication was clear: personalization had to be immediate, one-tap, and intuitively understandable. Not a settings rabbit hole.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Analysis & Synthesis -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Analysis & Synthesis</div>
+          <h2 class="section-h2">Turning Raw Data into a Prioritised Roadmap</h2>
+          <div class="section-body">
+            <p>Every response from the 22-participant study was coded and aggregated in a structured Excel database. Occurrences were counted per finding, grouped by persona (cyclist, bus commuter, car driver), and weighted by frequency across the full sample.</p>
+            <p>Each finding carried a severity score and a persona tag, making it possible to prioritise not by instinct but by evidence: which issues affected which users, and how often. Selected recommendations were grouped by theme, integrated into the product roadmap, and presented to the broader V2X ecosystem at VivaTech.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1" style="display:flex;flex-direction:column;gap:12px;align-self:center;">
+          <div class="method-card" style="text-align:left;padding:20px 24px;">
+            <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Coding & Quantification</div>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">All qualitative responses coded, occurrences counted, and percentages calculated per user group across every finding</p>
+          </div>
+          <div class="method-card" style="text-align:left;padding:20px 24px;">
+            <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Severity & Persona Tagging</div>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Each finding tagged by severity level and linked to the persona most affected, producing evidence-backed, prioritised recommendations</p>
+          </div>
+          <div class="method-card" style="text-align:left;padding:20px 24px;">
+            <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Roadmap & VivaTech</div>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Selected recommendations grouped by theme, added to the product roadmap, and presented to the V2X ecosystem at VivaTech</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 2 banner -->
+  <div style="background:var(--ink);padding:18px 0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="font-family:var(--ff-display);font-size:22px;font-weight:900;color:rgba(255,255,255,0.18);line-height:1;">2</span>
+        <div>
+          <div style="font-family:var(--ff-display);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:2px;">Part 2 of 2</div>
+          <div style="font-family:var(--ff-display);font-size:15px;font-weight:800;color:white;letter-spacing:0.04em;">Product Design</div>
+        </div>
+      </div>
+      <span style="font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:0.06em;">Develop &nbsp;·&nbsp; Deliver</span>
+    </div>
+  </div>
+
+  <!-- ══ 03 DEVELOP ════════════════════════════════ -->
+  <div class="project-section" style="padding-top:40px;padding-bottom:40px;">
+    <div class="container">
+      <div class="section-divider" style="padding-top:0;">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">03 / Develop</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="section-label">Design Exploration</div>
+      <h2 class="section-h2">From Insight to Interface</h2>
+      <div class="section-body" style="max-width:760px;margin-bottom:40px;">
+        <p>The core design challenge: how do you give users meaningful control over alert sensitivity without adding cognitive overhead, especially for cyclists who can't configure settings mid-journey?</p>
+      </div>
+
+      <!-- Early frame -->
+      <div class="content-grid reveal" style="margin-bottom:48px;">
+        <div>
+          <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">First Direction</div>
+          <h3 style="font-family:var(--ff-display);font-size:20px;font-weight:700;margin:0 0 10px;">Initial concept: alert integration into TBM</h3>
+          <p style="font-size:14px;color:var(--ink-mid);">The first iteration explored how alerts would surface within the existing TBM app UI: as inline banners, persistent states, or notification overlays, without disrupting the core navigation experience for users already in motion.</p>
+        </div>
+        <div style="display:flex;justify-content:center;align-self:center;">
+          <img src="../media/57.png"
+               alt="Early V2X design frame" loading="lazy"
+               style="width:100%;max-width:300px;height:auto;display:block;border-radius:var(--radius-lg);border:1px solid var(--line);" />
+        </div>
+      </div>
+
+      <!-- Slider vs Buttons -->
+      <div class="reveal" style="margin-bottom:24px;">
+        <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">Design Exploration</div>
+        <h3 style="font-family:var(--ff-display);font-size:20px;font-weight:700;margin:0 0 10px;">Two approaches to protection level selection</h3>
+        <p style="font-size:14px;color:var(--ink-mid);max-width:640px;margin-bottom:32px;">From Insight 03, we knew users wanted control. Two competing interaction models were explored for how users set their alert sensitivity:</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" class="reveal">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="font-family:var(--ff-display);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:10px;align-self:flex-start;">Option A: Slider</div>
+          <img src="../media/60.png"
+               alt="Slider protection level" loading="lazy"
+               style="width:100%;max-width:280px;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);margin-bottom:12px;" />
+          <p style="font-size:13px;color:var(--ink-mid);align-self:flex-start;">A continuous slider offering granular control, but requiring users to interpret abstract positions on a scale, adding cognitive load at the moment of setup.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="font-family:var(--ff-display);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:10px;align-self:flex-start;">Option B: Preset Tiers</div>
+          <img src="../media/62.png"
+               alt="Button preset levels" loading="lazy"
+               style="width:100%;max-width:280px;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);margin-bottom:12px;" />
+          <p style="font-size:13px;color:var(--ink-mid);align-self:flex-start;">Discrete protection levels with clear labels. Faster to configure and easier to understand, maps directly to mental models users already have for notification settings.</p>
+        </div>
+      </div>
+      <div class="decision-box reveal">
+        <strong style="font-size:13px;font-weight:700;color:var(--blue);">Decision:</strong>
+        <p style="font-size:14px;color:var(--ink-mid);margin:6px 0 0;">The preset tier approach was chosen. The slider created ambiguity during evaluation. Participants weren't sure what different positions actually meant in practice. The tier model matched existing mental models and required zero interpretation: one tap, immediately understood, set once.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Design System -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Design Foundation</div>
+          <h2 class="section-h2">Designing Within the TBM System</h2>
+          <div class="section-body">
+            <p>The V2X integration had to feel native to the TBM app, not bolted on. Working from TBM's existing design system as the foundation, I ensured alert components, typography, color and spacing were consistent with the app users already used daily. For a safety feature, trust starts with recognizability.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1" style="align-self:center;">
+          <img src="../media/67.png"
+               alt="TBM Design System inspiration" loading="lazy"
+               style="width:100%;max-width:360px;height:auto;display:block;border-radius:var(--radius-lg);border:1px solid var(--line);margin:0 auto;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stakeholder Alignment -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Stakeholder Alignment</div>
+      <h2 class="section-h2">Weekly Validation: Design, UX Writing &amp; Strategic Buy-In</h2>
+      <div class="section-body" style="max-width:760px;">
+        <p>
+          Every design decision and every line of UX writing (alert copy, onboarding language, consent phrasing) went through weekly review sessions with all project stakeholders: Renault, Software République, Orange, Atos, Eviden, Eye-Net, TBM/Keolis, and the Ville de Bordeaux. These weren't status updates. They were working sessions that shaped the product.
+        </p>
+        <p>
+          This cadence was strategic. Integrating a V2X SDK into a live public transit app required explicit sign-off from every partner at every stage: technical, legal, and UX. By building validation into the weekly rhythm, we turned alignment into a delivery mechanism: no surprises at integration, no pushback at launch.
+        </p>
+        <p>
+          The result was a participatory launch. Every stakeholder had co-owned the decisions, which meant every partner actively promoted the feature to their users. Bordeaux's public transport network and cycling community launched together, making daily trips meaningfully safer for the people who use both.
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ 04 DELIVER ════════════════════════════════ -->
+  <div class="project-section" style="padding-top:40px;padding-bottom:40px;">
+    <div class="container">
+      <div class="section-divider" style="padding-top:0;">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">04 / Deliver</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert types -->
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="section-label">Alert Design</div>
+      <h2 class="section-h2">Three Levels Designed to Be Understood at a Glance</h2>
+      <div class="section-body" style="max-width:760px;margin-bottom:16px;">
+        <p>Each alert level (informational, warning, high-severity collision) was designed with a distinct icon, color, copy and haptic pattern. Direction, distance and urgency had to be communicated in under a second, without the user looking away from the road.</p>
+      </div>
+      <!-- Scenario frames -->
+      <div class="reveal" style="margin-top:32px;">
+        <div style="margin-bottom:16px;">
+          <div style="font-family:var(--ff-display);font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:6px;">Alerts in Context</div>
+          <p style="font-size:14px;color:var(--ink-mid);max-width:640px;margin:0;">Three real-world scenarios: a bus leaving a stop, a car overtaking, and a school zone. Each triggers the appropriate severity level based on proximity, speed, and road context. Direction, distance and urgency communicated in under a second.</p>
+        </div>
+        <div style="display:flex;justify-content:center;">
+          <div class="scenario-grid" style="max-width:680px;">
+            <img src="../media/55.png" alt="Bus leaving alert" loading="lazy" />
+            <img src="../media/56.png" alt="Car overtaking alert" loading="lazy" />
+            <img src="../media/64.png" alt="School zone alert" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Feature Onboarding</div>
+          <h2 class="section-h2">Introducing V2X Within the Native App</h2>
+          <div class="section-body">
+            <p>The TBM app already has its own native onboarding for new users. My role was to design a single integrated screen within that existing flow, presenting the V2X feature and letting users trigger a simulated alert to understand what to expect before their first real one.</p>
+            <p>Reducing first-encounter friction without adding steps outside the native journey. Validated with stakeholders for UX clarity and legal consent wording.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:center;">
+          <img src="../media/58.png" alt="Feature onboarding screen 1" loading="lazy" style="width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);" />
+          <img src="../media/59.png" alt="Feature onboarding screen 2" loading="lazy" style="width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Account + Feedback popup -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Account &amp; Feedback</div>
+          <h2 class="section-h2">My Account &amp; In-App Feedback Loop</h2>
+          <div class="section-body">
+            <p>The My Account screen gives users a persistent view of their protection settings and participation status, reinforcing the sense that they are active contributors to road safety rather than passive recipients of alerts.</p>
+            <p>The feedback popup closes the loop: after a real alert event, users can rate its relevance directly in-app. This data feeds back into alert calibration and builds a trust relationship between user and system over time.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-self:start;">
+          <img src="../media/61.png" alt="My Account screen" loading="lazy" style="width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);" />
+          <img src="../media/63.png" alt="Feedback popup" loading="lazy" style="width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line);" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings frame -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">Settings & Personalisation</div>
+          <h2 class="section-h2">Alert Fatigue Prevention by Design</h2>
+          <div class="section-body">
+            <p>The settings area lets users revisit their protection level and notification preferences at any time. Designed around the insight that trust erodes through overexposure. The tiered system gives users a clear lever to reduce alert frequency without disabling protection entirely.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1" style="display:flex;justify-content:center;align-self:start;">
+          <img src="../media/65.png"
+               alt="V2X settings screen" loading="lazy"
+               style="width:100%;max-width:280px;height:auto;display:block;border-radius:var(--radius-lg);border:1px solid var(--line);" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TBM Integration -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">App Integration</div>
+      <h2 class="section-h2">V2X Live in the TBM App</h2>
+      <div class="section-body" style="max-width:700px;margin-bottom:32px;">
+        <p>The final design integrates the V2X SDK seamlessly into the TBM mobility app. The solution is now live in Bordeaux, serving real commuters with contextual safety alerts during their daily journeys, without disrupting the core app experience.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Recognition -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-h2">Project Recognition</h2>
+      <p class="section-body" style="margin-bottom:28px;">The project won the SMCL Innovation Trophy in "Low Carbon Mobility" and generated coverage across key ecosystem partners.</p>
+      <div class="linkedin-links reveal">
+        <a class="linkedin-link-card" href="https://www.linkedin.com/posts/hassna-elfarouq-873bb231_bordeauxmetropole-v2x-smcl2025-activity-7397328820246040576-oHIA?utm_source=share&utm_medium=member_desktop" target="_blank" rel="noopener">
+          <div class="linkedin-link-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="linkedin-link-text">🏆 SMCL Innovation Trophy in "Low Carbon Mobility"</div>
+          <span class="linkedin-link-arrow">↗</span>
+        </a>
+        <a class="linkedin-link-card" href="https://www.linkedin.com/posts/softwarerepublique_swr-un-road-safety-week-2025-activity-7328081274265341952-lhtc?utm_source=share&utm_medium=member_desktop" target="_blank" rel="noopener">
+          <div class="linkedin-link-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="linkedin-link-text">🚦 V2X Program Explanation, Software République</div>
+          <span class="linkedin-link-arrow">↗</span>
+        </a>
+        <a class="linkedin-link-card" href="https://www.linkedin.com/posts/softwarerepublique_v2x-roadsafety-innovation-activity-7396845602937958401-jqiF?utm_source=share&utm_medium=member_desktop" target="_blank" rel="noopener">
+          <div class="linkedin-link-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="linkedin-link-text">🎥 Collision Prevention Project Video, Software République</div>
+          <span class="linkedin-link-arrow">↗</span>
+        </a>
+        <a class="linkedin-link-card" href="https://www.linkedin.com/posts/eyenet-mobile_bordeaux-v2x-thankyou-activity-7417633247502942208-Bgvc?utm_source=share&utm_medium=member_desktop" target="_blank" rel="noopener">
+          <div class="linkedin-link-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="linkedin-link-text">🔧 Technical Improvements from Field Tests, Eye-Net</div>
+          <span class="linkedin-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="conclusion-section reveal">
+    <h2>Conclusion</h2>
+    <p>
+      This project showed what good UX Research actually changes. The question wasn't whether V2X technology worked. It did. The question was whether real users, in real conditions, would keep it on. By designing a field simulation that reflected actual commuting behavior, the research surfaced three insights that directly shaped every design decision: alert language, fatigue risk, and the need for frictionless control.
+    </p>
+    <p>
+      The weekly stakeholder validation sessions were just as important as the research itself. Getting sign-off on design and UX writing from seven partner organisations, at every step, turned alignment into a delivery mechanism. It meant the SDK integration happened without friction, and every partner arrived at launch as a co-owner of the product.
+    </p>
+    <p>
+      The result: a participatory launch across Bordeaux's public transport network and cycling community, making daily trips safer for the people who use both. The project won the SMCL Innovation Trophy in Low Carbon Mobility, and the solution is now live.
+    </p>
+  </div>
+
+  </main>
+ <a class="follow" href="storway.html"><span>Next case study</span><strong>DigiCart at Storway</strong></a>
+ <footer><a href="../#work">All projects</a><a href="mailto:charlestaylor.pro@gmail.com">charlestaylor.pro@gmail.com</a></footer>
+ <dialog id="gallery" aria-label="Image viewer"><button autofocus aria-label="Close image">×</button><img alt=""><p></p><div><button>Previous</button><span></span><button>Next</button></div></dialog>
+ <script src="cases.js"></script></body></html>

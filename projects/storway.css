@@ -1,0 +1,21 @@
+.hero-photo,.device img,.demo-grid video,.choices img{border-radius:22px;overflow:hidden;width:100%;box-shadow:0 6px 24px #143f511c,0 0 0 4px #ffffff90}
+.hero-photo img{width:100%;height:clamp(245px,35vw,470px);object-fit:cover;object-position:50% 52%}
+.project-title{max-width:24ch}
+.device{align-self:center}
+figcaption{padding:14px 0 0;color:var(--ink-mid);font-size:15px}
+.pilot{background:linear-gradient(125deg,#d9f3f289,#ebf7ff99)}
+.pilot .section-body,#product-decisions .section-body{max-width:78ch}
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:36px}
+.demo-grid video{aspect-ratio:832/464;background:#172b32;object-fit:contain}
+.demo-grid figcaption{font-size:17px}
+.demo-grid strong{display:block;color:var(--blue);margin:7px 0}
+.choices{display:grid;gap:22px;margin:32px 0}
+.choices article{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;padding:clamp(22px,3vw,40px);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--rim),var(--depth)}
+.choices h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.04em;line-height:1.2;margin-bottom:12px}
+.choices p{color:var(--ink-mid);line-height:1.65}
+.choices img{border-radius:14px}
+.visit{display:inline-block;padding:11px 24px;border-radius:32px;background:var(--blue);color:white;font-weight:600;box-shadow:inset 0 1px 2px #ffffff77,0 4px 12px #205bda20;transition:transform .24s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.visit:hover{transform:translateY(-4px)}}
+@media(max-width:800px){.demo-grid,.choices article,.content-grid{grid-template-columns:1fr;gap:26px}.hero-photo img{object-position:40% center}}
+.actions-example{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:36px 12px;background:#102e43;border-radius:16px}.actions-example a{font-size:14px;line-height:1.3;padding:11px 14px;border:1px solid #fff9;border-radius:30px;color:white}.actions-example a:first-child{background:white;color:#102e43}
+.screen-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions-example a:hover{text-decoration:underline}@media(max-width:500px){.screen-pair{grid-template-columns:1fr}}

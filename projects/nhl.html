@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHL: Rediscovered in 3D · Charles Taylor</title>
+  <link rel="stylesheet" href="cases.css" />
+  <style>
+    
+    @media (max-width: 768px) { #pipVideo { display: none !important; } }
+    #pipVideo {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 420px;
+      height: 236px;
+      z-index: 9999;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      opacity: 1 !important;
+      isolation: isolate;
+      will-change: transform;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #pipVideo:hover {
+      transform: scale(1.4) translate(-15%, -12%);
+      box-shadow: 0 20px 64px rgba(0,0,0,0.6);
+    }
+    #pipVideo video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
+    #pipClose {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 22px; height: 22px;
+      background: rgba(0,0,0,0.55);
+      border-radius: 50%;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 10000;
+    }
+    .section-divider {
+      display: flex; align-items: center; gap: 24px;
+      padding: 48px 0 0;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: var(--line); }
+    .section-divider-label {
+      font-family: var(--ff-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-light); white-space: nowrap;
+    }
+    /* ── Decision Cards ── */
+  </style>
+<link rel="stylesheet" href="glass.css">
+<link rel="icon" href="../favicon.svg">
+</head>
+<body class="type0">
+  
+  
+  <nav class="top" aria-label="Portfolio"><a href="../" class="signature"><b>CT</b> Charles Taylor</a><a href="../#work">All projects</a><a href="../#contact">Let’s connect</a><div id="reading"></div></nav>
+ <main><div class="project-hero">
+    <div class="container">
+      
+      <div class="project-hero-meta">
+        <span class="meta-tag blue">Product Management</span>
+        <span class="meta-tag">Aug 2025 – Mar 2026</span>
+        <span class="meta-tag">Immersiv.io</span>
+        <span class="meta-tag">NHL · Apple</span>
+      </div>
+      <h1 class="project-title">NHL Rediscovered <em>in&nbsp;3D</em> for Fans &amp; Coaches</h1>
+      <p class="project-intro">
+        Two XR products for the NHL: a spatial coaching tool on Apple Vision Pro used by 12 teams, and a fan-first mobile experience bringing 3D match analysis to millions. The partnership resulted in Immersiv.io's largest contract to date.
+      </p>
+      <div class="project-hero-details reveal">
+        <div class="detail-item"><span class="detail-label">Available on</span><span class="detail-value">Apple Vision Pro · NHL Mobile App</span></div>
+        <div class="detail-item"><span class="detail-label">Role</span><span class="detail-value">Product Manager</span></div>
+        <div class="detail-item"><span class="detail-label">Client</span><span class="detail-value">NHL &amp; Apple</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover video -->
+  <div id="coverWrap" style="max-height:560px;overflow:hidden;">
+    <video id="cover-vid" autoplay muted playsinline onloadedmetadata="this.playbackRate=1.2"
+           style="width:100%;height:560px;object-fit:cover;display:block;">
+      <source src="../media/35.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <!-- PiP clone -->
+  <div id="pipVideo">
+    <button id="pipClose" onclick="document.getElementById('pipVideo').style.display='none';window._pipDismissed=true;">✕</button>
+    <video id="pipVid" autoplay muted playsinline></video>
+  </div>
+  <script>
+    (function() {
+      window._pipDismissed = false;
+      var vid = document.getElementById('cover-vid');
+      var pipVideo = document.getElementById('pipVideo');
+      var pipVid = document.getElementById('pipVid');
+      var sources = [
+        '../media/35.mp4',
+        '../media/27.mp4'
+      ];
+      var current = 0;
+
+      vid.addEventListener('ended', function() {
+        current = (current + 1) % sources.length;
+        vid.src = sources[current];
+        vid.playbackRate = 1.2;
+        vid.play();
+        pipVid.src = sources[current];
+        pipVid.playbackRate = 1.2;
+        pipVid.play().catch(function(){});
+      });
+
+      pipVid.src = sources[0];
+      pipVid.playbackRate = 1.2;
+
+      var coverWrap = document.getElementById('coverWrap');
+
+      window.addEventListener('scroll', function() {
+        if (window._pipDismissed) return;
+        var walkthrough = document.getElementById('walkthroughVid');
+        var coverBottom = coverWrap.getBoundingClientRect().bottom;
+        var walkthroughTop = walkthrough ? walkthrough.getBoundingClientRect().top : 999999;
+        var coverHeight = coverWrap.offsetHeight;
+        var walkthroughHeight = walkthrough ? walkthrough.offsetHeight : 0;
+        var show = coverBottom < coverHeight * 0.5 && coverBottom < coverHeight && walkthroughTop > window.innerHeight - walkthroughHeight * 0.5;
+        if (show && pipVideo.style.display !== 'block') {
+          pipVideo.style.display = 'block';
+          pipVid.play().catch(function(){});
+        } else if (!show) {
+          pipVideo.style.display = 'none';
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+
+  <!-- Key numbers -->
+  <div class="project-section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;" class="reveal">
+        <div style="padding:36px;background:var(--blue);border-radius:var(--radius-lg);color:var(--white);text-align:center;">
+          <div style="font-family:var(--ff-display);font-size:52px;font-weight:900;margin-bottom:6px;line-height:1;" data-count="1.4" data-suffix="M$" data-decimals="1">1.4M$</div>
+          <div style="font-size:14px;opacity:0.8;">Total contract value</div>
+        </div>
+        <div style="padding:36px;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--line);text-align:center;">
+          <div style="font-family:var(--ff-display);font-size:52px;font-weight:900;color:var(--blue);margin-bottom:6px;line-height:1;" data-count="12" data-suffix="">12</div>
+          <div style="font-size:14px;color:var(--ink-mid);">Teams using the coaching app</div>
+        </div>
+        <div style="padding:36px;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--line);text-align:center;">
+          <div style="font-family:var(--ff-display);font-size:52px;font-weight:900;color:var(--blue);margin-bottom:6px;line-height:1;" data-count="2" data-suffix="">2</div>
+          <div style="font-size:14px;color:var(--ink-mid);">Fan testing sessions, US &amp; Canada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PART 1: COACHING APP ════════════════ -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-divider" style="padding-top:0;">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">Part 01 / XR Coaching App</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">My Role</div>
+          <h2 class="section-h2">Product Manager &amp; Contract Owner</h2>
+          <div class="section-body">
+            <p>
+              The NHL was Immersiv.io's largest client, and my mandate was to renew and grow the relationship. I owned the stakeholder relationship directly: weekly C-level meetings with the NHL's Director of Innovation, Director of Data, and coaching leads, plus daily Slack contact to flag data issues, route them to the right people, and present UX decisions with clear options for evaluation.
+            </p>
+            <p>
+              Internally, I defined scope, structured the product backlog, and owned the roadmap. Every decision discussed informally on Slack was formalized at the next weekly, keeping alignment tight and documentation consistent. That cadence was key to delivering the $1.4M contract renewal across two NHL seasons.
+            </p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">Project Overview</div>
+          <div class="section-body">
+            <p>
+              Developed in partnership with Apple for Apple Vision Pro, the NHL XR Coaching App gives coaching staff a spatial tool to review games in 3D, analyze player performance, and present tactical insights. Within the first season, 12 teams adopted the app, with the Edmonton Oilers, the best-performing team that season, among the most engaged users.
+            </p>
+            <p>
+              The use cases that emerged told the story. Teams used the app to scout players, settle coaching disagreements, and analyze referee decisions. In one case, a coaching staff used the Player POV feature to review a goalkeeper's field of vision on a disputed play and identified a foul they should have challenged live. That wasn't a hypothetical benefit. It was the product working exactly as intended.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coaching App video -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">App Presentation</div>
+      <h2 class="section-h2">Coaching App Walkthrough</h2>
+      <div class="media-block reveal" style="margin-top:28px;">
+        <video id="walkthroughVid" data-autoplay muted loop playsinline controls data-media="../media/34.mp4" onloadedmetadata="this.playbackRate=1.4"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PART 2: MOBILE FAN APP ══════════════ -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-divider" style="padding-top:0;">
+        <div class="section-divider-line"></div>
+        <div class="section-divider-label">Part 02 / Fan Experience</div>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">My Role</div>
+          <h2 class="section-h2">Fixing What Blocked the Features, Before Fans Arrived</h2>
+          <div class="section-body">
+            <p>
+              My goal was clear: get the app ready for fan testing without wasting it on surface-level issues. I led the kickoff, conducted a full product audit, and applied one core principle: fix what's blocking existing features, not chasing new ones. That framing shaped every prioritization decision.
+            </p>
+            <p>
+              I structured a ranked improvement plan and presented it to C-level stakeholders. The result: two fan testing sessions in the US and Canada, each 1h30 long, run by the NHL's dedicated fan research team alongside third-party specialist consultants. The product had to be good enough that testers could evaluate the concept, not fight the interface.
+            </p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="media-block">
+            <img src="../media/32.webp"
+                 alt="NHL Mobile App" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-section" style="padding-top:52px;">
+    <div class="container">
+      <div class="section-label">Project Overview</div>
+      <h2 class="section-h2">3D Hockey for Every Fan</h2>
+      <div class="section-body" style="max-width:760px;margin-bottom:32px;">
+        <p>
+          The official NHL mobile app brings the Coaching App’s XR features to fans. They can watch live games or replays on a realistic or gamified 3D rink and explore player stats in real time.
+        </p>
+      </div>
+      <div class="media-block reveal">
+        <video preload="metadata" data-autoplay muted loop playsinline controls data-media="../media/33.mp4"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Decisions -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Product Decisions</div>
+      <h2 class="section-h2">How I Shaped the Product</h2>
+      <div id="product-decisions" class="decision-cards" style="margin-top:32px;">
+
+        <div class="decision-card reveal">
+          <div class="decision-card-header">
+            <span class="decision-card-num">01</span>
+            <h3 class="decision-card-title">Solving Motion Sickness Without Losing Coaching Value</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>Pure first-person POV caused motion sickness on the headset, camera tracking felt too fast. But coaches needed to see exactly what a player sees to analyse field of vision and on-ice decision-making.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I pushed for a hybrid: third-person by default so coaches watch the play develop without nausea. When they pause, it switches to first-person, showing the exact player perspective at that moment.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>Coaches got both: full play context and precise POV analysis. Teams used it for scouting, settling coaching disputes, and in one case identified a foul they should have challenged live.</p>
+              <span class="decision-result-tag">Real-world use by coaching staff in first season</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-1">
+          <div class="decision-card-header">
+            <span class="decision-card-num">02</span>
+            <h3 class="decision-card-title">Keeping the Timeline on One Screen</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>The original timeline was so cluttered it effectively blocked the feature. The proposed fix was a separate screen, cleaner, but it would break context and add a navigation layer.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>Keep it on one screen, reorganized by NHL periods. Replaced the multi-step period selector with left/right arrows (one tap instead of two). Removed forced reloads when switching periods so users can browse freely.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>Users could navigate the full match without losing context or disrupting playback. The feature went from effectively blocked to the core interaction of the mobile experience.</p>
+              <span class="decision-result-tag">Core UX unblocked for fan testing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-2">
+          <div class="decision-card-header">
+            <span class="decision-card-num">03</span>
+            <h3 class="decision-card-title">From 50% to 100% Player Name Visibility</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>When a player received the puck, the rink boundary obscured their name about half the time. This made it difficult for coaches to trust the player labels.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I pushed to prioritise this fix before testing. It was quick to implement, and coaches and scouts needed to identify players reliably throughout the app.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>100% visibility after the fix. Teams used the corrected view for scouting, coaching disputes, and in one case to retroactively identify a foul that should have been challenged live.</p>
+              <span class="decision-result-tag">100% visibility, up from ~50%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-3">
+          <div class="decision-card-header">
+            <span class="decision-card-num">04</span>
+            <h3 class="decision-card-title">Fix Blockers First, Not New Features</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>The mobile app had existing features that didn't work properly, and there was pressure to keep adding new capabilities before the scheduled fan testing sessions.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I led the kickoff with one guiding principle: fix what blocks existing value before chasing new features. I ran a full product audit, ranked issues by impact and feasibility, and structured the first development cycle around that list.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>Two fan testing sessions, US and Canada, 1h30 each, run by NHL's specialist fan research team alongside third-party consultants. Testers evaluated the concept, not the interface.</p>
+              <span class="decision-result-tag">2 formal fan testing sessions delivered</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience overview -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Experience Overview</div>
+      <h2 class="section-h2">Core Features Across Both Platforms</h2>
+      <div class="deliverables-list reveal" style="margin-top:28px;">
+        <div class="deliverable-item">
+          <div class="deliverable-icon">🏒</div>
+          <div class="deliverable-text">
+            <strong>Game &amp; Team Navigation</strong>
+            <span>Select teams, games, and specific periods to review across mobile and Vision Pro. Past games persist across sessions, enabling efficient repeat usage for both fans and coaching staff.</span>
+          </div>
+          <div class="deliverable-preview">
+            <img src="../media/28.avif" alt="Game & Team Navigation" loading="lazy" />
+          </div>
+        </div>
+        <div class="deliverable-item">
+          <div class="deliverable-icon">⏱️</div>
+          <div class="deliverable-text">
+            <strong>Timeline-Driven Match Exploration</strong>
+            <span>A fully interactive timeline with play, pause, rewind, fast-forward, and frame-by-frame navigation. Filter by events (goals, shots, faceoffs, shifts), add bookmarks, and navigate matches for both casual review and tactical analysis.</span>
+          </div>
+          <div class="deliverable-preview">
+            <img src="../media/29.avif" alt="Timeline Match Exploration" loading="lazy" />
+          </div>
+        </div>
+        <div class="deliverable-item">
+          <div class="deliverable-icon">📊</div>
+          <div class="deliverable-text">
+            <strong>Player Performance Insights</strong>
+            <span>The 3D rink shows each player’s shifts, key events, time on ice and other stats. Fans can explore these details on mobile, while coaches and scouts can review them on Vision Pro.</span>
+          </div>
+          <div class="deliverable-preview">
+            <img src="../media/30.webp" alt="Player Performance Insights" loading="lazy" />
+          </div>
+        </div>
+        <div class="deliverable-item">
+          <div class="deliverable-icon">🎯</div>
+          <div class="deliverable-text">
+            <strong>Viewing Modes &amp; Immersive Interaction</strong>
+            <span>Coaches can inhabit a player's perspective or toggle between strategic cameras with granular control over FOV (Field of View), hip orientation, and proximity, providing a precise behavioral dataset for elite player-coach film sessions and scouting.</span>
+          </div>
+          <div class="deliverable-preview">
+            <img src="../media/31.webp" alt="Viewing Modes" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="conclusion-section reveal">
+    <h2>Conclusion</h2>
+    <p>
+      The NHL project taught me what it means to hold both ends of the product simultaneously: a fan experience heading into real user testing, and a professional tool in daily use by coaching staff at the highest level of the sport. The constraint in both cases was the same: time is limited, so fix what blocks value first.
+    </p>
+    <p>
+      What I'm proud of isn't the feature list. It's the decisions that made the features usable: the hybrid POV that solved motion sickness, the timeline that stayed on one screen, the player name visible every time. And the relationship work that held it all together: a $1.4M renewal built on weekly alignment, daily responsiveness, and a product that coaches actually used.
+    </p>
+  </div>
+
+  </main>
+ <a class="follow" href="psg.html"><span>Next case study</span><strong>PSG XR</strong></a>
+ <footer><a href="../#work">All projects</a><a href="mailto:charlestaylor.pro@gmail.com">charlestaylor.pro@gmail.com</a></footer>
+ <dialog id="gallery" aria-label="Image viewer"><button autofocus aria-label="Close image">×</button><img alt=""><p></p><div><button>Previous</button><span></span><button>Next</button></div></dialog>
+ <script src="cases.js"></script></body></html>

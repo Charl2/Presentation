@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSG XR · Charles Taylor</title>
+  <link rel="stylesheet" href="cases.css" />
+  <style>
+    
+    #coverWrap { max-height: 560px; overflow: hidden; }
+    /* ── Decision Cards ── */
+    @media (max-width: 768px) { #pipVideo { display: none !important; } }
+    #pipVideo {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 420px;
+      height: 236px;
+      z-index: 9999;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      opacity: 1 !important;
+      isolation: isolate;
+      will-change: transform;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #pipVideo:hover {
+      transform: scale(1.4) translate(-15%, -12%);
+      box-shadow: 0 20px 64px rgba(0,0,0,0.6);
+    }
+    #pipVideo video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
+    #pipClose {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 22px; height: 22px;
+      background: rgba(0,0,0,0.55);
+      border-radius: 50%;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 10000;
+    }
+  </style>
+<link rel="stylesheet" href="glass.css">
+<link rel="icon" href="../favicon.svg">
+</head>
+<body class="type0">
+  
+  
+  <nav class="top" aria-label="Portfolio"><a href="../" class="signature"><b>CT</b> Charles Taylor</a><a href="../#work">All projects</a><a href="../#contact">Let’s connect</a><div id="reading"></div></nav>
+ <main><div class="project-hero">
+    <div class="container">
+      
+      <div class="project-hero-meta">
+        <span class="meta-tag blue">Product Management</span>
+        <span class="meta-tag">Aug 2025 – Mar 2026</span>
+        <span class="meta-tag">Immersiv.io</span>
+        <span class="meta-tag">PSG · Google · Samsung</span>
+      </div>
+      <h1 class="project-title">PSG XR: <em>A New Way of Watching</em> &amp; Experiencing Football</h1>
+      <p class="project-intro">
+        An Android XR app funded by Google for the launch of the Android XR headset, redefining how PSG fans follow matches through live 2D, 3D tabletop and immersive 180° stadium experiences.
+      </p>
+      <div class="project-hero-details reveal">
+        <div class="detail-item"><span class="detail-label">Available on</span><span class="detail-value">Android XR: PSG Immersion App</span></div>
+        <div class="detail-item"><span class="detail-label">Role</span><span class="detail-value">Product Manager</span></div>
+        <div class="detail-item"><span class="detail-label">Client</span><span class="detail-value">PSG &amp; Google</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover video -->
+  <div id="coverWrap" style="max-height:560px;overflow:hidden;">
+    <video id="coverVid" autoplay loop muted playsinline onloadedmetadata="this.playbackRate=1.4"
+           style="width:100%;height:560px;object-fit:cover;display:block;transform:scale(1.35);transform-origin:center;">
+      <source src="../media/42.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <!-- PiP clone -->
+  <div id="pipVideo">
+    <button id="pipClose" onclick="document.getElementById('pipVideo').style.display='none';window._pipDismissed=true;">✕</button>
+    <video id="pipVid" autoplay loop muted playsinline></video>
+  </div>
+  <script>
+    (function() {
+      window._pipDismissed = false;
+      var coverVid = document.getElementById('coverVid');
+      var pipVideo = document.getElementById('pipVideo');
+      var pipVid = document.getElementById('pipVid');
+      pipVid.src = coverVid.querySelector('source').src;
+      pipVid.playbackRate = 1.4;
+
+      var coverWrap = document.getElementById('coverWrap');
+
+      window.addEventListener('scroll', function() {
+        if (window._pipDismissed) return;
+        var walkthrough = document.getElementById('walkthroughVid');
+        var uxSection = document.getElementById('uxDecisions');
+        var coverBottom = coverWrap.getBoundingClientRect().bottom;
+        var walkthroughTop = walkthrough ? walkthrough.getBoundingClientRect().top : 999999;
+        var uxTop = uxSection ? uxSection.getBoundingClientRect().top : 999999;
+        var coverHeight = coverWrap.offsetHeight;
+        var walkthroughHeight = walkthrough ? walkthrough.offsetHeight : 0;
+        var show = coverBottom < coverHeight * 0.5 && coverBottom < coverHeight && walkthroughTop > window.innerHeight - walkthroughHeight * 0.5 && uxTop > window.innerHeight * 0.6;
+        if (show && pipVideo.style.display !== 'block') {
+          pipVideo.style.display = 'block';
+          pipVid.play().catch(function(){});
+        } else if (!show) {
+          pipVideo.style.display = 'none';
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+
+  <!-- Key numbers -->
+  <div class="project-section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;" class="reveal">
+        <div style="padding:36px;background:var(--blue);border-radius:var(--radius-lg);color:var(--white);text-align:center;">
+          <div style="font-family:var(--ff-display);font-size:52px;font-weight:900;margin-bottom:6px;line-height:1;" data-count="2" data-suffix="">2</div>
+          <div style="font-size:14px;opacity:0.8;">Live matches shipped: PSG vs. Marseille &amp; Monaco</div>
+        </div>
+        <div style="padding:36px;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--line);text-align:center;">
+          <div style="font-family:var(--ff-display);font-size:52px;font-weight:900;color:var(--blue);margin-bottom:6px;line-height:1;">0</div>
+          <div style="font-size:14px;color:var(--ink-mid);">Critical failures during either live broadcast</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Role -->
+  <div class="project-section">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <div class="section-label">My Role</div>
+          <h2 class="section-h2">Product Manager, Immersiv.io</h2>
+          <div class="section-body">
+            <p>
+              I shipped two major features on a hard deadline: a live 180° stadium view (watch the match from inside Parc des Princes) and a 3D tabletop mode. Both launched for PSG vs. Marseille on January 5th, and again for PSG vs. Monaco. Both live broadcasts ran without a single critical failure. PSG promoted the app heavily on LinkedIn. It was both a PR success and a clean technical execution.
+            </p>
+            <p>
+              I ran weekly meetings with PSG's product manager and media director, and biweekly sessions with the Google Android XR lead. I brought structure to every meeting: organized slides with clear ownership tables (who does what, when, how, and why). When blockers surfaced, I translated technical issues into language C-level could act on, then followed up by email until resolved.
+            </p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="media-block">
+            <img src="../media/36.avif"
+                 alt="PSG XR App View" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project overview -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Project Overview</div>
+      <h2 class="section-h2">Redefining How Matches Are Followed</h2>
+      <div class="section-body" style="max-width:700px;">
+        <p>
+          The PSG XR app was funded by Google to support the launch of the Android XR headset in the US and South Korea, developed in collaboration with Samsung on the hardware side. From the home page, fans access live matches and replays in both 2D and 180°, match highlights, and exclusive premium content via a MyParis Premium account, enhanced with real-time stats and a 3D tabletop view.
+        </p>
+        <p>
+          The key differentiator is the 180° live and replay viewing mode. With five cameras installed inside Parc des Princes, users watch matches from within the stadium, with automatic camera switching and spatial audio designed to capture the energy of a live PSG match.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video presentation -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">App Presentation</div>
+      <h2 class="section-h2">Experience Walkthrough</h2>
+      <div class="media-block reveal" style="margin-top:28px;">
+        <video id="walkthroughVid" data-autoplay muted loop playsinline controls data-media="../media/41.mp4"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 360° YouTube -->
+  <div class="project-section">
+    <div class="container">
+      <div class="section-label">Try the Experience</div>
+      <h2 class="section-h2">360° Immersive Football: Try it yourself</h2>
+      <p class="section-body" style="margin-bottom:32px;">
+        Use your mouse or device gyroscope to look around in all directions and feel what the 180° experience is like.
+      </p>
+      <div class="reveal" style="margin-top:8px;">
+        <a href="https://www.youtube.com/watch?v=NXhQrnUfjCU" target="_blank" rel="noopener noreferrer"
+           style="display:inline-flex;align-items:center;gap:10px;background:#111110;color:#fff;text-decoration:none;padding:14px 24px;border-radius:100px;font-size:15px;font-weight:600;letter-spacing:0.01em;transition:transform 0.2s ease,box-shadow 0.2s ease;"
+           onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.35)';"
+           onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Watch 360° Experience on YouTube
+        </a>
+      </div>
+      <p style="margin-top:14px;font-size:13px;color:var(--ink-light);display:flex;align-items:center;gap:6px;">
+        <span style="font-size:15px;">💡</span> Set video quality to the highest setting. 180° videos are blurry at lower resolutions.
+      </p>
+    </div>
+  </div>
+
+  <!-- Product Decisions -->
+  <div id="uxDecisions" class="project-section">
+    <div class="container">
+      <div class="section-label">Product Decisions</div>
+      <h2 class="section-h2">Four Screens, Four Key Choices</h2>
+      <div id="product-decisions" class="decision-cards" style="margin-top:32px;">
+
+        <div class="decision-card reveal">
+          <div class="decision-card-header">
+            <span class="decision-card-num">01 · Homepage</span>
+            <h3 class="decision-card-title">Putting 180° Front and Centre</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>The homepage needed to surface the right content clearly, but the app's core value, the 180° stadium view, risked getting buried among highlights, stats, and other content.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I pushed for a dedicated right column exclusively for 180° content. The app's differentiator had to be immediately visible, not something users had to discover.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>Fans arriving at the home page immediately saw what made the app unique, supporting both adoption and PSG's marketing positioning.</p>
+              <span class="decision-result-tag">Core differentiator made immediately visible</span>
+            </div>
+          </div>
+          <div class="card-screen">
+            <img src="../media/37.avif" alt="Homepage screen" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-1">
+          <div class="decision-card-header">
+            <span class="decision-card-num">02 · Match List</span>
+            <h3 class="decision-card-title">Redesigning Around a Licensing Problem</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>When we implemented SSO to protect premium full-replay rights, free users lost access to highlights and stats. Content that should have been freely available to everyone.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I redesigned the entire match list user flow to cleanly separate free and premium content, retaining highlights and stats for free users while unlocking full replays for premium.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>A licensing constraint became a clear tiering model, protecting both user trust and content rights.</p>
+              <span class="decision-result-tag">Free experience preserved without compromising rights</span>
+            </div>
+          </div>
+          <div class="card-screen">
+            <img src="../media/38.avif" alt="Match List screen" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-2">
+          <div class="decision-card-header">
+            <span class="decision-card-num">03 · Video Gallery</span>
+            <h3 class="decision-card-title">Cutting the Filters Down to What Matters</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>The video gallery had accumulated too many filter options. Users faced cognitive overload before they could even start browsing content.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I consolidated filters to the essentials: match highlights and immersive content. Fewer choices, faster access to what users actually came for.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>A simpler, faster browsing experience and a cleaner visual presentation of PSG's content library.</p>
+              <span class="decision-result-tag">Cognitive load reduced, browsing speed improved</span>
+            </div>
+          </div>
+          <div class="card-screen">
+            <img src="../media/39.webp" alt="Video Gallery screen" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="decision-card reveal reveal-delay-3">
+          <div class="decision-card-header">
+            <span class="decision-card-num">04 · Live Match</span>
+            <h3 class="decision-card-title">Making the Most of XR's Visual Space</h3>
+          </div>
+          <div class="decision-cols">
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
+              <p>The tabletop and live views were underusing what makes XR different. Stats and lineup panels defaulted to closed, treating the headset like a phone screen.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
+              <p>I pushed for visual stats and a momentum tracker on the timeline slider, and advocated for lineup and stats panels to open by default. On XR, you have visual space to absorb more.</p>
+            </div>
+            <div class="decision-col">
+              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
+              <p>Users land in an information-rich view that takes advantage of the medium. One fewer interaction barrier, a live experience that feels genuinely spatial.</p>
+              <span class="decision-result-tag">Richer default view, one fewer click</span>
+            </div>
+          </div>
+          <div class="card-screen">
+            <img src="../media/40.webp" alt="Live Match screen" loading="lazy" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="conclusion-section reveal">
+    <h2>Conclusion</h2>
+    <p>
+      The PSG project was about execution under real stakes: live matches, real fans, a Google partnership, and no room for bugs. Shipping 180° live stadium view and tabletop mode for PSG vs. Marseille and PSG vs. Monaco without a critical failure on either broadcast wasn't just a technical milestone. It was proof that the right PM focus, unblocking, aligning, and pushing for the right decisions, is what separates a good product from one that works when it matters.
+    </p>
+    <p>
+      What I'm most proud of is the problems that didn't make it to launch day. The licensing issue that could have broken the free experience. The filters that would have slowed everyone down. The blockers that stayed stuck until I translated them clearly enough for C-level to act. Those are the decisions that don't show up in a demo, but they're what made the demo work.
+    </p>
+  </div>
+
+  </main>
+ <a class="follow" href="usopen.html"><span>Next case study</span><strong>360° US Open VR Experience</strong></a>
+ <footer><a href="../#work">All projects</a><a href="mailto:charlestaylor.pro@gmail.com">charlestaylor.pro@gmail.com</a></footer>
+ <dialog id="gallery" aria-label="Image viewer"><button autofocus aria-label="Close image">×</button><img alt=""><p></p><div><button>Previous</button><span></span><button>Next</button></div></dialog>
+ <script src="cases.js"></script></body></html>
