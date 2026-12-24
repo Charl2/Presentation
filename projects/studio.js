@@ -103,7 +103,7 @@ if(id==='cad-3d'){
 if(id==='automated-feedback'){
  root.innerHTML='<div class="survey"><b>How likely are you to recommend us?</b><div>'+Array.from({length:11},(_,n)=>'<button>'+n+'</button>').join('')+'</div><div class="meter"><span>0–6</span><span>7–8</span><span>9–10</span></div></div><div class="caption" aria-live="polite"></div>';
  const buttons=all('button');function score(n){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));const [title,action]=n<7?['Detractor','Flag the response for personal follow-up and investigate what went wrong.']:n<9?['Passive','Find out what would have made the experience better.']:['Promoter','Identify what worked well and keep the relationship active.'];q('.caption').innerHTML='<b>'+n+'/10 · '+title+'</b><span>'+action+'</span>'}
- buttons.forEach((b,i)=>{b.onclick=b.onfocus=()=>score(i)});score(6);
+ buttons.forEach((b,i)=>{b.onclick=()=>score(i)});score(6);
 }
 if(id==='parsing-automation'){
  const flow=[['Drive','Identify the source','Using the Drive document ID gave the workflow a stable way to fetch the CV.'],['Zapier','Handle different layouts','I adjusted the scripts to account for variations in the structure of incoming CVs.'],['GPT-4o','Narrow the extraction','I tightened the prompt to focus on the required fields and improve name recognition.'],['HubSpot','Update the right contact','The workflow matches the consultant to a contact so the extracted details appear in the right place.'],['Exceptions','Surface failed imports','When parsing fails, an email lets the team investigate that CV.']];
@@ -112,8 +112,8 @@ if(id==='parsing-automation'){
 if(id==='storway'){
  const panel=document.querySelector('.flow');
  const notes=['The team starts with a supplier document containing the details needed for inventory.','Claude extracts the relevant fields through the Anthropic API and returns them in a consistent structure.','The team can review the structured entry before using it for inventory tracking.'];
- const out=document.createElement('p');panel.append(out);
- const buttons=all('span',panel).map((el,i)=>{const b=document.createElement('button');b.textContent=el.textContent;el.replaceWith(b);b.onclick=b.onfocus=b.onmouseenter=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=notes[i]};return b});buttons[1].click();
+ const out=document.createElement('p');out.setAttribute('aria-live','polite');panel.append(out);
+ const buttons=all('span',panel).map((el,i)=>{const b=document.createElement('button');b.textContent=el.textContent;el.replaceWith(b);b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=notes[i]};return b});buttons[1].click();
 }
 const chapters=all('main h2,main .scene h3',document).filter(h=>!h.closest('dialog'));
 const nav=document.createElement('details');nav.className='chapters';
@@ -149,7 +149,7 @@ if(next){
 }
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
  document.addEventListener('pointermove',e=>{
- const t=e.target.closest('.decision-card,.plan,.follow,.brief,.jump,.project-hero,.road article,.insight-card');
+ const t=e.target.closest('.decision-card,.follow,.brief,.jump,.project-hero,.road article,.insight-card');
  if(!t)return;
  const r=t.getBoundingClientRect();
  t.style.setProperty('--glint',Math.round((e.clientX-r.left)*100/r.width)+'%')
@@ -166,7 +166,7 @@ track.replaceChildren();
 eventList[period].forEach(([m,label],i)=>{
 const pin=document.createElement('button');pin.style.left=m*5+'%';
 const desc=String(m).padStart(2,'0')+':00 · '+label;pin.setAttribute('aria-label',desc);pin.title=desc;
-pin.onfocus=pin.onclick=pin.onmouseenter=()=>{
+pin.onclick=()=>{
 for(const item of track.children)item.setAttribute('aria-pressed',String(item===pin));
 periods.querySelector('p').textContent=desc};
 track.append(pin);
@@ -177,4 +177,28 @@ arrows.forEach((b,i)=>b.onclick=()=>{period+=i?1:-1;render()});render();
 }
 const meter=document.querySelector('.visibility');
 if(meter)new IntersectionObserver(([entry],o)=>{if(entry.isIntersecting){meter.classList.add('show');o.disconnect()}}).observe(meter);
+})();
+
+// Wait for deliberate mouse movement. Scrolling past a control cannot select it.
+(()=>{
+ const targets='.demo .pick button, .pins button, .sketch, #tracks button, .flow button, .period-track button';
+ let pending=null,timer;
+ function cancel(){clearTimeout(timer);pending=null}
+ document.addEventListener('pointermove',e=>{
+   if(e.pointerType!=='mouse'||e.buttons)return cancel();
+   const el=e.target.closest(targets);
+   if(el===pending)return;
+   cancel();
+   if(!el||el.matches('[aria-pressed=true],.picked,:disabled'))return;
+   pending=el;
+   timer=setTimeout(()=>{
+     cancel();
+     if(el.isConnected&&el.matches(':hover')&&document.hasFocus())el.click();
+   },280);
+ },{passive:true});
+ document.addEventListener('pointerout',e=>{
+   if(pending&&!pending.contains(e.relatedTarget))cancel();
+ });
+ for(const event of ['pointerdown','pointercancel','keydown','scroll','blur'])
+   window.addEventListener(event,cancel,{capture:true,passive:true});
 })();

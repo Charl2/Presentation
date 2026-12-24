@@ -63,7 +63,7 @@
 <button><b>04 · Read it like a book</b><span>I broke the trip into six short steps, each pairing an action with an image.</span></button>
 <button><b>05 · Put each clip to work</b><span>I placed Storway’s footage where it answers a question about scanning or checkout.</span></button>
 </div>
-</div><div class="boardfoot">Scroll, hover or tap to explore the design decisions.</div></div>
+</div><div class="boardfoot">Hover or tap a note or part of the mockup to explore the design decisions.</div></div>
 <a class="visit" href="https://storway.com/en/" target="_blank" rel="noopener">Visit Storway ↗</a>
 </div></section>
 <section class="project-section"><div class="container">
@@ -109,15 +109,17 @@ function show(){
 all('#tracks button').forEach(x=>x.setAttribute('aria-pressed',x===row));
 const date=d=>new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
 q('#readout').innerHTML='<b>'+name+' · '+date(a)+' to '+date(b)+'</b><p>'+desc+'</p>'}
-for(let e of ['mouseenter','click','focus'])row.addEventListener(e,show);
+row.addEventListener('click',show);
 if(i===5)show();
 })}
 tabs.forEach((t,i)=>t.onclick=()=>draw(i));draw(0);
 const pins=all('.pins button'),parts=all('.sketch');
 function select(n){pins.forEach((p,i)=>{p.setAttribute('aria-pressed',i===n);parts[i].classList.toggle('picked',i===n)})}
-pins.forEach((p,i)=>[p,parts[i]].forEach(x=>['mouseenter','focus','click'].forEach(e=>x.addEventListener(e,()=>select(i)))));
-function scan(){let y=innerHeight*.49,dist=p=>Math.abs(p.getBoundingClientRect().top+p.offsetHeight/2-y);select(pins.indexOf(pins.reduce((a,b)=>dist(a)<dist(b)?a:b)))}
-scan();addEventListener('scroll',scan,{passive:true});
+pins.forEach((p,i)=>{
+ p.onclick=()=>select(i);
+ parts[i].onclick=()=>select(i);
+});
+select(0);
 })();
 </script>
 </main>
