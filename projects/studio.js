@@ -5,12 +5,34 @@ const wrap=(body)=>'<div class="stage">'+body+'</div>';
 function choose(rows,render,first=0,mode=''){
  root.innerHTML='<div class="pick '+mode+'">'+rows.map(([t],i)=>'<button type="button"><small>0'+(i+1)+'</small>'+t+'</button>').join('')+'</div><div class="art"></div><div class="caption" aria-live="polite"></div>';
  const btn=all('.pick button');
- function set(i){
- btn.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- q('.art').innerHTML=render(i,rows[i]);
- q('.caption').innerHTML='<b>'+rows[i][1]+'</b><span>'+rows[i][2]+'</span>';
+ const art=q('.art'),caption=q('.caption');
+ const tour=Object.hasOwn(screens,id);
+ let active=-1,requested=-1;
+ if(tour){
+   art.classList.add('tour-frames');
+   caption.classList.add('tour-notes');
+   art.innerHTML=rows.map((row,i)=>render(i,row)).join('');
+   caption.innerHTML=rows.map(([,title,detail])=>'<div><b>'+title+'</b><span>'+detail+'</span></div>').join('');
  }
- btn.forEach((b,i)=>{b.onclick=()=>set(i);b.onfocus=()=>set(i);b.onpointerenter=e=>{if(e.pointerType==='mouse')set(i)}});
+ async function set(i){
+   requested=i;
+   if(active===i)return;
+   if(tour){
+     const img=art.children[i].querySelector('img');
+     if(active>=0 && img?.decode)await img.decode().catch(()=>{});
+     if(requested!==i || active===i)return;
+     btn.forEach((_,j)=>{
+       art.children[j].inert=j!==i;
+       caption.children[j].inert=j!==i;
+     });
+   }else{
+     art.innerHTML=render(i,rows[i]);
+     caption.innerHTML='<b>'+rows[i][1]+'</b><span>'+rows[i][2]+'</span>';
+   }
+   active=i;
+   btn.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ }
+ btn.forEach((b,i)=>{b.onclick=()=>set(i)});
  set(first);
 }
 const screens={
@@ -106,7 +128,7 @@ const update=()=>{
 let active=chapters.filter(x=>x.getBoundingClientRect().top<innerHeight*.45).pop();
 all('a',nav).forEach(a=>a.classList.toggle('here',a.hash==='#'+(active?.id||'start')))};
 update();addEventListener('scroll',update,{passive:true});
-if(!reduce&&root)new IntersectionObserver(([e],obs)=>{if(e.isIntersecting){root.classList.add('arrive');obs.disconnect()}},{threshold:.1}).observe(root);
+if(!reduce&&root&&!root.querySelector('.pick'))new IntersectionObserver(([e],obs)=>{if(e.isIntersecting){root.classList.add('arrive');obs.disconnect()}},{threshold:.1}).observe(root);
 })();
 (()=>{
 const main=document.querySelector('main'),tone=main.style.getPropertyValue('--tone'),toc=document.querySelector('.chapters'),topbar=document.querySelector('.top');
@@ -127,7 +149,7 @@ if(next){
 }
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
  document.addEventListener('pointermove',e=>{
- const t=e.target.closest('.decision-card,.demo,.plan,.follow,.brief,.jump,.project-hero,.road article,.insight-card');
+ const t=e.target.closest('.decision-card,.plan,.follow,.brief,.jump,.project-hero,.road article,.insight-card');
  if(!t)return;
  const r=t.getBoundingClientRect();
  t.style.setProperty('--glint',Math.round((e.clientX-r.left)*100/r.width)+'%')
