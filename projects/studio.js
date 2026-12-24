@@ -194,7 +194,7 @@ if(meter)new IntersectionObserver(([entry],o)=>{if(entry.isIntersecting){meter.c
    timer=setTimeout(()=>{
      cancel();
      if(el.isConnected&&el.matches(':hover')&&document.hasFocus())el.click();
-   },280);
+   },180);
  },{passive:true});
  document.addEventListener('pointerout',e=>{
    if(pending&&!pending.contains(e.relatedTarget))cancel();
