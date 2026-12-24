@@ -9,51 +9,16 @@
     
     #coverWrap { max-height: 560px; overflow: hidden; }
     /* ── Decision Cards ── */
-    @media (max-width: 768px) { #pipVideo { display: none !important; } }
-    #pipVideo {
-      display: none;
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 420px;
-      height: 236px;
-      z-index: 9999;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-      opacity: 1 !important;
-      isolation: isolate;
-      will-change: transform;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    #pipVideo:hover {
-      transform: scale(1.4) translate(-15%, -12%);
-      box-shadow: 0 20px 64px rgba(0,0,0,0.6);
-    }
-    #pipVideo video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
-    #pipClose {
-      position: absolute;
-      top: 6px; right: 6px;
-      width: 22px; height: 22px;
-      background: rgba(0,0,0,0.55);
-      border-radius: 50%;
-      border: none;
-      color: #fff;
-      font-size: 13px;
-      line-height: 22px;
-      text-align: center;
-      cursor: pointer;
-      z-index: 10000;
-    }
-  </style>
+    </style>
 <link rel="stylesheet" href="glass.css">
 <link rel="icon" href="../favicon.svg">
-</head>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="../contact.css"><script defer src="../contact.js"></script></head>
 <body class="type0">
   
   
-  <nav class="top" aria-label="Portfolio"><a href="../" class="signature"><b>CT</b> Charles Taylor</a><a href="../#work">All projects</a><a href="../#contact">Let’s connect</a><div id="reading"></div></nav>
- <main><div class="project-hero">
+  <nav class="top" aria-label="Portfolio"><a href="../index.html" class="signature"><b>CT</b> Charles Taylor</a><a href="../index.html#work">All projects</a><a href="../index.html#contact">Let’s connect</a><div id="reading"></div></nav>
+ <main style="--tone:#1844b0"><div class="project-hero">
     <div class="container">
       
       <div class="project-hero-meta">
@@ -63,9 +28,7 @@
         <span class="meta-tag">PSG · Google · Samsung</span>
       </div>
       <h1 class="project-title">PSG XR: <em>A New Way of Watching</em> &amp; Experiencing Football</h1>
-      <p class="project-intro">
-        An Android XR app funded by Google for the launch of the Android XR headset, redefining how PSG fans follow matches through live 2D, 3D tabletop and immersive 180° stadium experiences.
-      </p>
+      <p class="project-intro">I helped bring two live PSG matches to Android XR. Fans could watch from the stands in 180°, follow play on a 3D tabletop or switch to the broadcast.</p><a class="jump" href="#explore">Explore Android XR <span>↓</span></a>
       <div class="project-hero-details reveal">
         <div class="detail-item"><span class="detail-label">Available on</span><span class="detail-value">Android XR: PSG Immersion App</span></div>
         <div class="detail-item"><span class="detail-label">Role</span><span class="detail-value">Product Manager</span></div>
@@ -74,48 +37,16 @@
     </div>
   </div>
 
-  <!-- Cover video -->
-  <div id="coverWrap" style="max-height:560px;overflow:hidden;">
-    <video id="coverVid" autoplay loop muted playsinline onloadedmetadata="this.playbackRate=1.4"
-           style="width:100%;height:560px;object-fit:cover;display:block;transform:scale(1.35);transform-origin:center;">
-      <source src="../media/42.mp4" type="video/mp4" />
-    </video>
+  <div id="coverWrap">
+ <div class="movie">
+  <video id="coverFilm" muted controls playsinline preload="metadata" data-media="../media/42.mp4" aria-label="PSG project video"></video>
+  <div class="movie-actions">
+   <button type="button" class="mini-switch" aria-pressed="false">Mini player</button>
+   <button type="button" class="mini-close" aria-label="Close mini player" hidden>×</button>
   </div>
-  <!-- PiP clone -->
-  <div id="pipVideo">
-    <button id="pipClose" onclick="document.getElementById('pipVideo').style.display='none';window._pipDismissed=true;">✕</button>
-    <video id="pipVid" autoplay loop muted playsinline></video>
-  </div>
-  <script>
-    (function() {
-      window._pipDismissed = false;
-      var coverVid = document.getElementById('coverVid');
-      var pipVideo = document.getElementById('pipVideo');
-      var pipVid = document.getElementById('pipVid');
-      pipVid.src = coverVid.querySelector('source').src;
-      pipVid.playbackRate = 1.4;
-
-      var coverWrap = document.getElementById('coverWrap');
-
-      window.addEventListener('scroll', function() {
-        if (window._pipDismissed) return;
-        var walkthrough = document.getElementById('walkthroughVid');
-        var uxSection = document.getElementById('uxDecisions');
-        var coverBottom = coverWrap.getBoundingClientRect().bottom;
-        var walkthroughTop = walkthrough ? walkthrough.getBoundingClientRect().top : 999999;
-        var uxTop = uxSection ? uxSection.getBoundingClientRect().top : 999999;
-        var coverHeight = coverWrap.offsetHeight;
-        var walkthroughHeight = walkthrough ? walkthrough.offsetHeight : 0;
-        var show = coverBottom < coverHeight * 0.5 && coverBottom < coverHeight && walkthroughTop > window.innerHeight - walkthroughHeight * 0.5 && uxTop > window.innerHeight * 0.6;
-        if (show && pipVideo.style.display !== 'block') {
-          pipVideo.style.display = 'block';
-          pipVid.play().catch(function(){});
-        } else if (!show) {
-          pipVideo.style.display = 'none';
-        }
-      }, { passive: true });
-    })();
-  </script>
+ </div>
+ <button type="button" class="restore-film" hidden>Return video here</button>
+</div>
 
 
   <!-- Key numbers -->
@@ -215,114 +146,9 @@
     <div class="container">
       <div class="section-label">Product Decisions</div>
       <h2 class="section-h2">Four Screens, Four Key Choices</h2>
-      <div id="product-decisions" class="decision-cards" style="margin-top:32px;">
-
-        <div class="decision-card reveal">
-          <div class="decision-card-header">
-            <span class="decision-card-num">01 · Homepage</span>
-            <h3 class="decision-card-title">Putting 180° Front and Centre</h3>
-          </div>
-          <div class="decision-cols">
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
-              <p>The homepage needed to surface the right content clearly, but the app's core value, the 180° stadium view, risked getting buried among highlights, stats, and other content.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
-              <p>I pushed for a dedicated right column exclusively for 180° content. The app's differentiator had to be immediately visible, not something users had to discover.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
-              <p>Fans arriving at the home page immediately saw what made the app unique, supporting both adoption and PSG's marketing positioning.</p>
-              <span class="decision-result-tag">Core differentiator made immediately visible</span>
-            </div>
-          </div>
-          <div class="card-screen">
-            <img src="../media/37.avif" alt="Homepage screen" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="decision-card reveal reveal-delay-1">
-          <div class="decision-card-header">
-            <span class="decision-card-num">02 · Match List</span>
-            <h3 class="decision-card-title">Redesigning Around a Licensing Problem</h3>
-          </div>
-          <div class="decision-cols">
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
-              <p>When we implemented SSO to protect premium full-replay rights, free users lost access to highlights and stats. Content that should have been freely available to everyone.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
-              <p>I redesigned the entire match list user flow to cleanly separate free and premium content, retaining highlights and stats for free users while unlocking full replays for premium.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
-              <p>A licensing constraint became a clear tiering model, protecting both user trust and content rights.</p>
-              <span class="decision-result-tag">Free experience preserved without compromising rights</span>
-            </div>
-          </div>
-          <div class="card-screen">
-            <img src="../media/38.avif" alt="Match List screen" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="decision-card reveal reveal-delay-2">
-          <div class="decision-card-header">
-            <span class="decision-card-num">03 · Video Gallery</span>
-            <h3 class="decision-card-title">Cutting the Filters Down to What Matters</h3>
-          </div>
-          <div class="decision-cols">
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
-              <p>The video gallery had accumulated too many filter options. Users faced cognitive overload before they could even start browsing content.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
-              <p>I consolidated filters to the essentials: match highlights and immersive content. Fewer choices, faster access to what users actually came for.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
-              <p>A simpler, faster browsing experience and a cleaner visual presentation of PSG's content library.</p>
-              <span class="decision-result-tag">Cognitive load reduced, browsing speed improved</span>
-            </div>
-          </div>
-          <div class="card-screen">
-            <img src="../media/39.webp" alt="Video Gallery screen" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="decision-card reveal reveal-delay-3">
-          <div class="decision-card-header">
-            <span class="decision-card-num">04 · Live Match</span>
-            <h3 class="decision-card-title">Making the Most of XR's Visual Space</h3>
-          </div>
-          <div class="decision-cols">
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Challenge</div>
-              <p>The tabletop and live views were underusing what makes XR different. Stats and lineup panels defaulted to closed, treating the headset like a phone screen.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z"/></svg>Decision</div>
-              <p>I pushed for visual stats and a momentum tracker on the timeline slider, and advocated for lineup and stats panels to open by default. On XR, you have visual space to absorb more.</p>
-            </div>
-            <div class="decision-col">
-              <div class="decision-col-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Outcome</div>
-              <p>Users land in an information-rich view that takes advantage of the medium. One fewer interaction barrier, a live experience that feels genuinely spatial.</p>
-              <span class="decision-result-tag">Richer default view, one fewer click</span>
-            </div>
-          </div>
-          <div class="card-screen">
-            <img src="../media/40.webp" alt="Live Match screen" loading="lazy" />
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
+      <div id="product-decisions" class="psg-tour"><div class="demo" id="explore" aria-label="Android XR"></div></div></div></div>
   <div class="conclusion-section reveal">
-    <h2>Conclusion</h2>
+    <h2>What I took away</h2>
     <p>
       The PSG project was about execution under real stakes: live matches, real fans, a Google partnership, and no room for bugs. Shipping 180° live stadium view and tabletop mode for PSG vs. Marseille and PSG vs. Monaco without a critical failure on either broadcast wasn't just a technical milestone. It was proof that the right PM focus, unblocking, aligning, and pushing for the right decisions, is what separates a good product from one that works when it matters.
     </p>
@@ -333,6 +159,6 @@
 
   </main>
  <a class="follow" href="usopen.html"><span>Next case study</span><strong>360° US Open VR Experience</strong></a>
- <footer><a href="../#work">All projects</a><a href="mailto:charlestaylor.pro@gmail.com">charlestaylor.pro@gmail.com</a></footer>
+ <footer><a href="../index.html#work">All projects</a><a href="mailto:charlestaylor.pro@gmail.com">charlestaylor.pro@gmail.com</a></footer>
  <dialog id="gallery" aria-label="Image viewer"><button autofocus aria-label="Close image">×</button><img alt=""><p></p><div><button>Previous</button><span></span><button>Next</button></div></dialog>
- <script src="cases.js"></script></body></html>
+ <script src="cases.js"></script><script src="studio.js" data-case="psg"></script></body></html>

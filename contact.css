@@ -1,0 +1,19 @@
+body.ct-ready footer{display:none!important}body.ct-ready #home footer#contact{display:block!important;visibility:hidden;overflow:hidden;height:0;padding:0;margin:0;border:0}
+html:has(dialog.ct-contact[open]){overflow:hidden}
+.ct-contact{box-sizing:border-box;font:500 16px/1.45 system-ui,sans-serif;color:#142442;border-radius:28px;border:1px solid #ffffffef;background:linear-gradient(125deg,#fffffff5,#e5efffe8);backdrop-filter:blur(32px) saturate(145%);box-shadow:inset 0 1px 3px #fff,0 16px 42px -24px #16356250}
+dialog.ct-contact{position:fixed;inset:0;margin:auto;padding:32px;width:min(92vw,420px);max-height:90dvh;overflow:auto;box-shadow:inset 0 2px 3px #fff,0 20px 85px #07193746}
+.ct-contact::backdrop{background:#10254955;backdrop-filter:blur(6px)}
+.ct-strip{width:min(86%,1180px);display:flex;align-items:center;justify-content:space-between;margin:32px auto 44px;gap:22px;padding:26px 36px}
+.ct-contact h2{color:inherit;font:650 clamp(27px,3vw,34px)/1.2 system-ui,sans-serif;letter-spacing:-.05em;margin:0 0 6px}
+.ct-contact .ct-identity span{font-size:15px;letter-spacing:-.012em;color:#435672;user-select:all;overflow-wrap:anywhere}
+.ct-contact .ct-actions{display:flex;gap:9px;flex-wrap:wrap}
+dialog.ct-contact .ct-actions{margin-top:24px;display:grid;grid-template-columns:1fr 1fr}
+dialog.ct-contact .ct-actions a:first-child{grid-column:1/-1}
+.ct-contact .ct-actions a,.ct-contact button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 19px;border-radius:28px;color:#183150;background:#ffffffb8;border:1px solid #fff;box-shadow:inset 0 1px 2px #ffffff90,0 4px 12px #20376015;font:600 15px/1.25 system-ui,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ct-contact .ct-actions a:first-child{color:white;background:linear-gradient(160deg,#3576f5,#164ec3);border-color:#ffffff75}
+.ct-contact .ct-close{position:absolute;top:17px;right:17px;width:36px;height:36px;padding:0;font:24px/1 system-ui}
+.ct-contact :is(a,button):focus-visible{outline:3px solid #4264bf;outline-offset:3px}
+@media(max-width:900px){.ct-strip{flex-direction:column;text-align:center;padding:24px;width:90%}.ct-strip .ct-actions{justify-content:center}}
+@media(max-width:540px){.ct-contact .ct-actions a,.ct-contact .ct-actions button{font-size:14px;padding:12px 8px}.ct-strip .ct-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.ct-strip .ct-actions a:first-child{grid-column:1/-1}dialog.ct-contact{padding:30px 20px 22px}}
+@media(prefers-reduced-motion:no-preference){dialog.ct-contact[open]{animation:ct-pop .18s ease-out}@keyframes ct-pop{from{opacity:0;transform:translateY(6px) scale(.98)}}.ct-contact :is(a,button):hover{transform:translateY(-3px);box-shadow:0 7px 17px #213f7426}}
+@media(prefers-color-scheme:dark){body.bg-surface .ct-contact{background:linear-gradient(120deg,#233c5df7,#172a44fa);color:white;border-color:#536484;box-shadow:inset 0 1px 3px #ffffff38}body.bg-surface .ct-identity span{color:#d7e4ff}}

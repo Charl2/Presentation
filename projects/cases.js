@@ -103,9 +103,9 @@
       function update(now) {
         const p = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        el.textContent = (el.dataset.prefix||"")+(target * eased).toFixed(decimals) + suffix;
         if (p < 1) requestAnimationFrame(update);
-        else el.textContent = target.toFixed(decimals) + suffix;
+        else el.textContent = (el.dataset.prefix||"")+target.toFixed(decimals) + suffix;
       }
       requestAnimationFrame(update);
       observer.unobserve(el);
@@ -143,3 +143,44 @@ prev.onclick=()=>showImage(index-1);next.onclick=()=>showImage(index+1);
 gallery.querySelector('div').hidden=pictures.length<2;
 gallery.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()};
 gallery.onclick=e=>{if(e.target===gallery)gallery.close()};
+(()=>{
+ const wrap=document.querySelector('#coverWrap'),v=document.querySelector('#coverFilm');
+ if(!v)return;
+ const frame=wrap.querySelector('.movie'),toggle=wrap.querySelector('.mini-switch'),close=wrap.querySelector('.mini-close'),back=wrap.querySelector('.restore-film');
+ const isNHL=location.pathname.endsWith('nhl.html');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pinned=false,visible=false,auto=!reduced,clip=0;
+ const others=[...document.querySelectorAll('video')].filter(el=>el!==v);
+ const play=()=>v.play().catch(()=>{});
+ function dock(on,go=false){
+  pinned=on;frame.classList.toggle('floating',on);
+  close.hidden=back.hidden=!on;
+  toggle.textContent=on?'Back to video':'Mini player';
+  toggle.setAttribute('aria-pressed',String(on));
+  if(on){others.forEach(el=>el.pause());if(v.paused)play()}
+  else if(go){wrap.scrollIntoView({block:'center',behavior:'instant'});toggle.focus({preventScroll:true})}
+ }
+ toggle.onclick=()=>dock(!pinned,pinned);
+ back.onclick=()=>dock(false,true);
+ function dismiss(){auto=false;v.pause();dock(false);toggle.focus({preventScroll:true})}
+ close.onclick=dismiss;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned&&!document.querySelector('dialog[open]'))dismiss()});
+ v.addEventListener('pause',()=>{if((visible||pinned)&&!v.ended)auto=false});
+ v.addEventListener('play',()=>{others.forEach(el=>el.pause())});
+ v.addEventListener('loadedmetadata',()=>{v.playbackRate=isNHL?1.2:1.4;if(pinned||visible&&auto)play()});
+ v.addEventListener('ended',()=>{
+  if(!visible&&!pinned)return;
+  if(isNHL){clip=1-clip;v.src='../media/'+(clip?'27':'35')+'.mp4'}
+  else v.currentTime=0;
+  play()
+ });
+ new IntersectionObserver(([e])=>{
+  visible=e.isIntersecting&&e.intersectionRatio>=.2;
+  if(pinned||document.pictureInPictureElement===v)return;
+  if(!visible)v.pause();else if(auto&&v.readyState)play()
+ },{threshold:[0,.2]}).observe(wrap);
+ others.forEach(el=>{
+  el.addEventListener('play',()=>{if(pinned)el.pause()});
+  el.addEventListener('pointerdown',()=>{if(pinned)dismiss()},{capture:true});
+ });
+})();
